@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Home, Radar, FileText, ShieldCheck, Users2,
-  Gauge, ShieldAlert, Settings, Sun, Moon, Bell, LogOut, Menu, X,
+  Gauge, ShieldAlert, Settings, Bell, LogOut, Menu, X,
 } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import type { Role } from '../types';
@@ -40,7 +40,6 @@ const ROLE_LABEL: Record<Role, string> = {
 export function AppShell() {
   const role = useStore((s) => s.role);
   const theme = useStore((s) => s.theme);
-  const toggleTheme = useStore((s) => s.toggleTheme);
   const setRole = useStore((s) => s.setRole);
   const navigate = useNavigate();
   const location = useLocation();
@@ -166,13 +165,6 @@ export function AppShell() {
             >
               <Bell size={18} />
               <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-danger" />
-            </button>
-            <button
-              onClick={toggleTheme}
-              className="text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
-              aria-label="Toggle theme"
-            >
-              {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
             </button>
             <div className="flex items-center gap-2 pl-2 sm:pl-3 border-l border-[var(--border)]">
               <div className="w-8 h-8 shrink-0 rounded-full bg-navy-100 text-navy-700 flex items-center justify-center text-xs font-bold">
